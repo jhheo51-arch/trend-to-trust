@@ -19,6 +19,7 @@ reflection.addEventListener("submit", event => {
   link.download = "한-달의-이유-회고.txt";
   document.body.append(link);
   link.click();
+  reflection.dispatchEvent(new Event("reflection-download"));
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
   reflection.querySelector('[role="status"]').textContent = "회고 파일 내려받기를 요청했습니다.";

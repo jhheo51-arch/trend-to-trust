@@ -1,0 +1,17 @@
+{
+  "name": "trend-to-trust-funnel",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "trend-to-trust-funnel",
+      "database_id": "829e58d7-b543-4dcb-8f38-1e77762ae51f"
+    }
+  ]
+}
