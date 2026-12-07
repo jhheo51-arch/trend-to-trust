@@ -1,3 +1,4 @@
+import {openCopyReview} from './analytics/copy-review.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +14,7 @@ const evidenceCache=new Map();
 
 const historyDir=path.join(root,'runtime');
 fs.mkdirSync(historyDir,{recursive:true});
+const copyReview=openCopyReview(path.join(historyDir,'copy-review.sqlite'),process.env.COPY_REPORT_TOKEN);
 const historyPath=path.join(historyDir,'keyword-history.json');
 let history=[];
 try{history=JSON.parse(fs.readFileSync(historyPath,'utf8'));}catch{}
@@ -143,6 +145,20 @@ http.createServer(async(req,res)=>{
     if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host)return json(res,403,{error:'다른 페이지의 요청은 허용하지 않습니다.'});
     const url=new URL(req.url,'http://localhost');
 
+    if (req.method==='POST' && ['/step','/step/revised'].includes(url.pathname)) {
+      let pair='';
+      for await (const chunk of req) {pair+=chunk; if(pair.length>2) throw Error('잘못된 단계입니다.');}
+      copyReview.record(url.pathname==='/step/revised',pair);
+      res.writeHead(204); return res.end();
+    }
+    if (url.pathname==='/api/copy-review') {
+      if (req.method==='GET') return json(res,200,await copyReview.report());
+      if (req.method==='POST' && req.headers['content-type']==='application/json') {
+        await copyReview.save(await bodyJson(req,6000));
+        return json(res,201,{saved:true});
+      }
+      return json(res,405,{error:'지원하지 않는 요청입니다.'});
+    }
     if(url.pathname==='/api/trends'&&req.method==='GET'){
       if(trendCache&&Date.now()-Date.parse(trendCache.fetchedAt)<300000)return json(res,200,{...trendCache,history:keywordHistory()});
       const xml=await read(feedURL);
@@ -188,4 +204,4 @@ http.createServer(async(req,res)=>{
     res.writeHead(200,{'Content-Type':mime[path.extname(file)],'X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});
     fs.createReadStream(file).pipe(res);
   }catch(error){json(res,400,{error:error.message||'자료를 읽지 못했습니다.'});}
-}).listen(4191,'127.0.0.1',()=>console.log('http://127.0.0.1:4191/'));
+}).listen(Number(process.env.PORT || 4191),'127.0.0.1',function(){console.log('http://127.0.0.1:'+this.address().port+'/')});
