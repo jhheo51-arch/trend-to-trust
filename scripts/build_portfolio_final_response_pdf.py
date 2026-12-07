@@ -63,7 +63,7 @@ def hairline(c, y):
 
 def footer(c, page):
     hairline(c, 39)
-    word(c, "TREND TO TRUST  /  개인 제작, 토스 승인 전", M, 23, 7.4, MID)
+    word(c, "TREND TO TRUST  /  개인 제작, 금융 브랜드 승인 전", M, 23, 7.4, MID)
     word(c, f"{page} / 5", W - M - 24, 23, 7.4, MID, True)
 
 
@@ -89,7 +89,7 @@ box(c, 0, H - 441, W, 441, INK, 0)
 word(c, "BRAND MARKETING SPECIALIST  /  CASE 01", M, H - 55, 9, colors.HexColor("#9BC3FF"), True)
 word(c, "Trend", M, H - 132, 43, WHITE, True)
 word(c, "to Trust", M, H - 182, 43, WHITE, True)
-paragraph(c, "트렌드와 공개 반응을 읽는 ‘퍼짐’에서 시작해<br/>토스 브랜드 콘텐츠 〈한 달의 이유〉로 발전시켰습니다.", M, H - 217, 475, 12.5, 22, WHITE)
+paragraph(c, "트렌드와 공개 반응을 읽는 ‘퍼짐’에서 시작해<br/>금융 브랜드 콘텐츠 〈한 달의 이유〉로 발전시켰습니다.", M, H - 217, 475, 12.5, 22, WHITE)
 pill(c, "확인한 신호", M, H - 354, 113, colors.HexColor("#2C4058"), WHITE)
 pill(c, "브랜드 해석", M + 125, H - 354, 113, colors.HexColor("#2C4058"), WHITE)
 pill(c, "제작과 검증", M + 250, H - 354, 118, colors.HexColor("#2C4058"), WHITE)
@@ -98,7 +98,7 @@ paragraph(c, "개인 기획. 브랜드 승인, 광고 집행, 제휴 접촉 전.
 word(c, "이 프로젝트에서 한 일", M, H - 491, 17, INK, True)
 steps = [
     ("01", "발견", "공개 자료의 관심과 생활 맥락을 구분해 기록"),
-    ("02", "기획", "토스가 돈을 이해하도록 돕는다는 목표 설정"),
+    ("02", "기획", "금융 브랜드가 돈을 이해하도록 돕는다는 목표 설정"),
     ("03", "제작", "카드 6장, 원고, 채널별 제작안, 제휴안 작성"),
     ("04", "수정", "문장 응답 2회와 완성 카드 응답을 보고 카드 수정"),
 ]
@@ -121,7 +121,7 @@ box(c, M + 336, H - 343, 173, 152, LIGHT, 12)
 for x, label, title, body in [
     (M, "확인한 범위", "공개 관심", "검색 관심과 콘텐츠 사례를 자료별 기간과 함께 확인했습니다."),
     (M + 168, "해석", "생활의 맥락", "지출한 금액과 그날의 사정을 함께 알고 싶을 것이라고 가정했습니다."),
-    (M + 336, "브랜드 과제", "쉬운 이해", "토스가 돈을 이해하도록 돕는 브랜드로 기억되게 제안했습니다."),
+    (M + 336, "브랜드 과제", "쉬운 이해", "금융 브랜드가 돈을 이해하도록 돕는 브랜드로 기억되게 제안했습니다."),
 ]:
     word(c, label, x + 13, H - 219, 8.3, BLUE, True)
     word(c, title, x + 13, H - 254, 16, INK, True)
@@ -142,7 +142,7 @@ for i, (name, body) in enumerate([
     box(c, M, y, W - 2 * M, 38, LIGHT, 8)
     word(c, name, M + 13, y + 13, 9, BLUE, True)
     word(c, body, M + 76, y + 13, 8.8, INK)
-word(c, "토스 머니북 공식 자료 ↗", M, 74, 8.1, BLUE, True)
+word(c, "머니북 공식 자료 ↗", M, 74, 8.1, BLUE, True)
 c.linkURL("https://toss.im/tossfeed/article/moneybook", (M, 67, M + 165, 86), relative=0)
 word(c, "공개 자료와 해석 기록 ↗", M + 195, 74, 8.1, BLUE, True)
 c.linkURL("https://github.com/jhheo51-arch/trend-to-trust/blob/main/docs/strategy/CASE-STUDY.md", (M + 195, 67, M + 390, 86), relative=0)
@@ -192,7 +192,7 @@ heading(c, "03 / CHANNELS & PARTNERS", "채널별 형식과 확인 지표를 나
 channels = [
     ("META", "피드 카드와 릴스", "첫 장에 금액을 쓰고, 다음 장에서 계산 근거를 보여줍니다.", "메시지 이해, 저장과 완독"),
     ("YOUTUBE / GOOGLE", "30초 영상 콘티", "금액, 내역, 인물의 설명 순서로 장면을 구성했습니다.", "시청 지속, 기능 오해"),
-    ("TOSS OWNED", "카드와 뉴스레터", "긴 글에서 지출 이유를 풀고 7일 뒤 다시 묻습니다.", "브랜드 회상, 재방문"),
+    ("OWNED MEDIA", "카드와 뉴스레터", "긴 글에서 지출 이유를 풀고 7일 뒤 다시 묻습니다.", "브랜드 회상, 재방문"),
 ]
 for i, (name, format_, role, metric) in enumerate(channels):
     y = H - 319 - i * 108
@@ -244,7 +244,7 @@ paragraph(c, "결제 내역 분석 결과가 아니라 가상 인물이 자기 �
 
 box(c, M, H - 677, W - 2 * M, 96, PALE, 10)
 word(c, "본인 수행 범위", M + 14, H - 612, 9, BLUE, True)
-paragraph(c, "공개 자료 조사, 브랜드 해석, 카피와 카드, 원고, 채널 제작안, 제휴안, 응답 분석, 웹 구현과 수정까지 수행했습니다. 토스 승인, 광고 집행, 파트너 접촉과 행사 운영은 하지 않았습니다.", M + 14, H - 626, W - 2 * M - 28, 8.5, 13.5)
+paragraph(c, "공개 자료 조사, 브랜드 해석, 카피와 카드, 원고, 채널 제작안, 제휴안, 응답 분석, 웹 구현과 수정까지 수행했습니다. 금융 브랜드 승인, 광고 집행, 파트너 접촉과 행사 운영은 하지 않았습니다.", M + 14, H - 626, W - 2 * M - 28, 8.5, 13.5)
 paragraph(c, "한계  /  수정 카드 재확인과 실제 게시 반응은 진행하지 않았습니다. 5건을 전체 고객 의견으로 일반화하지 않습니다.", M, H - 706, W - 2 * M, 8.5, 14)
 word(c, "응답 결과와 수정 보기  ↗", M, 94, 8.8, BLUE, True)
 c.linkURL("https://jhheo51-arch.github.io/trend-to-trust/final-card-check.html", (M, 86, M + 185, 107), relative=0)

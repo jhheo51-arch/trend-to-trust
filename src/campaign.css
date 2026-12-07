@@ -9,3 +9,5 @@
 #card-02 .receipt{padding:3cqw;margin:2cqw 0}#card-02 .receipt-row{padding:.8cqw 0}#card-02 h2{margin:4cqw 0 3cqw}
 #card-04 h2{font-size:8.4cqw;margin:4cqw 0 3cqw}#card-04 .decision{padding:3cqw}#card-04 .decision span{font-size:3.7cqw}
 #card-05 .prompts li{padding:2.5cqw 0 4.5cqw}#card-05 h2{margin:4cqw 0 3cqw}
+
+.reflection{box-sizing:border-box;margin:1rem 0 0;padding:clamp(16px,3vw,32px);background:white;color:#191f28;border:1px solid #d9dde3;border-radius:18px}.reflection h2{margin:0;font-size:1.5rem}.reflection p{line-height:1.6}.reflection label{display:grid;gap:5px;margin:14px 0;font-weight:600}.reflection input,.reflection textarea{box-sizing:border-box;width:100%;padding:10px;font:inherit;color:#191f28;border:1px solid #77818c;border-radius:6px}.reflection button{padding:12px 18px;background:#1855b1;color:white;border:0;border-radius:8px;font:inherit;cursor:pointer}.reflection [role=status]:empty{margin:0}
