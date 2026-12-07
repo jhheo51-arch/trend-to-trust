@@ -8,3 +8,4 @@ runtime/
 tmp/
 __pycache__/
 docs/archive/Trend-to-Trust-Brand-Marketing-2026-10-09-v02.pdf
+.wrangler/
