@@ -1,6 +1,10 @@
 // Keep only the furthest observed stage for this page load, in memory.
-if (location.origin === "https://jhheo51-arch.github.io" &&
+const localReview = ["127.0.0.1","localhost"].includes(location.hostname) && location.pathname === "/campaign-v04.html";
+if (localReview || location.origin === "https://jhheo51-arch.github.io" &&
     location.pathname === "/trend-to-trust/campaign-v04.html") {
+  const version = document.querySelector('#card-06')?.dataset.copy === 'revised' ? 'revised' : 'original';
+  const path = version === 'revised' ? '/step/revised' : '/step';
+  const endpoint = localReview ? path : 'https://trend-to-trust-funnel.jhheo5163.workers.dev' + path;
   let furthest = -1;
   let pending = Promise.resolve(true);
   function advance(stage) {
@@ -9,7 +13,7 @@ if (location.origin === "https://jhheo51-arch.github.io" &&
     furthest = stage;
     pending = pending.then(async ok => {
       if (!ok) return false;
-      const response = await fetch("https://trend-to-trust-funnel.jhheo5163.workers.dev/step", {
+      const response = await fetch(endpoint, {
         method: "POST", body: pair, credentials: "omit",
         referrerPolicy: "no-referrer", keepalive: true
       });
