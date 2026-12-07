@@ -1,8 +1,8 @@
 export const guidanceSources={
- writing:{title:'토스의 글쓰기 원칙',url:'https://toss.tech/article/21022',date:'2022-11-15'},
+ writing:{title:'금융 브랜드의 글쓰기 원칙',url:'https://toss.tech/article/21022',date:'2022-11-15'},
  experiment:{title:'푸시 실험과 지표 해석',url:'https://toss.tech/article/41147',date:'2025-10-01'},
  retention:{title:'만보기의 실패에서 바꾼 판단',url:'https://toss.tech/article/undercover-silo-3',date:'2025-07-21'},
- culture:{title:'토스피드 안정감 프로젝트',url:'https://toss.im/tossfeed/article/findyoursafezone-2d',date:'2026-09-29'}
+ culture:{title:'브랜드 매거진 안정감 프로젝트',url:'https://toss.im/tossfeed/article/findyoursafezone-2d',date:'2026-09-29'}
 };
 export function deliveryReview(next){
  if(next.kind!=='observed')return {status:'needs-evidence',intro:'공개 글을 확인하기 전에는 개별 문구와 검증안을 정하지 않습니다.',items:[]};

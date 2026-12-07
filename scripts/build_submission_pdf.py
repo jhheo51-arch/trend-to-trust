@@ -59,16 +59,16 @@ def footer(c, n):
 
 
 c = canvas.Canvas(str(OUTPUT), pagesize=A4)
-c.setTitle("Trend to Trust - Toss Brand Marketing Portfolio")
+c.setTitle("Trend to Trust - Independent Brand Marketing Portfolio")
 c.setAuthor("Trend to Trust independent portfolio")
 
 # 1. Role fit and tangible outputs.
 rounded(c, 0, H - 322, W, 322, INK, 0)
-txt(c, "TOSS BRAND MARKETING SPECIALIST  /  PERSONAL CASE", M, H - 55, 9, colors.HexColor("#A9C9FF"), True)
+txt(c, "INDEPENDENT BRAND MARKETING SPECIALIST  /  PERSONAL CASE", M, H - 55, 9, colors.HexColor("#A9C9FF"), True)
 txt(c, "Trend to Trust", M, H - 113, 34, WHITE, True)
 txt(c, "공개 신호를 브랜드 콘텐츠로,", M, H - 161, 21, WHITE, True)
 txt(c, "실제 문장 반응을 다음 시안으로.", M, H - 192, 21, WHITE, True)
-para(c, "‘퍼짐’으로 공개 신호의 확인 범위를 기록하고, 토스 브랜드 캠페인 〈한 달의 이유〉의 카드·원고·채널·제휴안을 독립 제작했습니다.", M, H - 215, W - 2 * M, 10.5, 18, colors.HexColor("#E0EAFF"))
+para(c, "‘퍼짐’으로 공개 신호의 확인 범위를 기록하고, 금융 브랜드 캠페인 〈한 달의 이유〉의 카드·원고·채널·제휴안을 독립 제작했습니다.", M, H - 215, W - 2 * M, 10.5, 18, colors.HexColor("#E0EAFF"))
 rounded(c, M, H - 309, W - 2 * M, 51, colors.HexColor("#263447"), 10)
 txt(c, "본인 역할", M + 17, H - 278, 9, colors.HexColor("#A9C9FF"), True)
 para(c, "신호 조사 · 브랜드 가설 · 카피/카드/원고 · 채널 설계 · 파트너 제안 · 응답 분석 · 웹 구현", M + 85, H - 267, W - 2 * M - 104, 9, 14, WHITE)
@@ -131,7 +131,7 @@ txt(c, "아직 하지 않은 일을 나눴습니다.", M, H - 139, 21, INK, True
 
 sections = [
     ("완성 콘텐츠", "카드 6장 v03 · Meta 게시글 · 첫 뉴스레터 · 7일 뒤 후속 원고", "campaign-v03.html"),
-    ("매체별 제작안", "Meta 피드/릴스, YouTube·Google 영상, 토스 온드 채널의 역할·컷·지표", "campaign-kit-v02.html"),
+    ("매체별 제작안", "Meta 피드/릴스, YouTube·Google 영상, 자체 채널의 역할·컷·지표", "campaign-kit-v02.html"),
     ("외부 제휴 제안", "어피티 공동 연재의 추가 가치, 역할, 비용·권리·검수 조건", "partner-proposal-v02.html"),
     ("학습 근거", "1·2차 익명 문장 비교 각 5건과 선택하지 않은 문장의 이유", "docs/validation/SECOND-MESSAGE-RESULT-2026-10-09-v01.md"),
 ]
@@ -145,7 +145,7 @@ for title, detail, path in sections:
 
 rounded(c, M, H - 703, W - 2 * M, 62, PALE, 10)
 txt(c, "정확한 수행 범위", M + 16, H - 665, 10, BLUE, True)
-para(c, "개인 기획·제작·분석 완료  /  토스 승인·광고 집행·파트너 접촉·온오프라인 행사 운영 없음  /  카드 자체의 독자 반응 미확인", M + 16, H - 675, W - 2 * M - 32, 8.4, 13)
+para(c, "개인 기획·제작·분석 완료  /  금융 브랜드 승인·광고 집행·파트너 접촉·온오프라인 행사 운영 없음  /  카드 자체의 독자 반응 미확인", M + 16, H - 675, W - 2 * M - 32, 8.4, 13)
 txt(c, "다음 검증", M, H - 735, 10, BLUE, True)
 para(c, "수정한 6장 중 첫 3장을 설명 없이 보여주고 계산 근거, 이야기 출처, 실제 기능 오해 여부를 묻습니다. 결과 전에는 개선 효과를 주장하지 않습니다.", M + 75, H - 721, W - 2 * M - 75, 8.7, 14)
 txt(c, "웹 포트폴리오  jhheo51-arch.github.io/trend-to-trust/", M, 68, 8.5, BLUE, True)
